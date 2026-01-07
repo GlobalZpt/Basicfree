@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Premium Plus</title>
+
+<style>
+
+.barra-planos {
+  position: relative;
+  width: 100%;
+  height: 270px; /* altura da área Lite/Basic/Plus */
+  margin-top: -10px; /* ajusta pra colar no layout */
+}
+
+/* ÁREA CLICÁVEL BASE */
+.area {
+  position: absolute;
+  top: 0;
+  height: 38%;
+}
+
+/* LITE (lado esquerdo) */
+.area.lite {
+  left: 5%;
+  width: 30%;
+}
+
+/* BASIC (meio) */
+.area.basic {
+  left: 35%;
+  width: 30%;
+}
+
+/* PLUS (lado direito) */
+.area.plus {
+  left: 65%;
+  width: 30%;
+}
+
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* ÁREA ROLÁVEL COM FUNDO */
+.conteudo {
+    height: 120vh;  /* altura exata da tela */
+    overflow: hidden;  /* corta rolagem extra */
+    background-image: url(fundo.jpg);
+    background-size: contain;  /* ou cover, você escolhe */
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* BOTÃO FLUTUANTE */
+.botao-img {
+  position: fixed;
+  bottom: 0px;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+}
+
+.botao-img img {
+  width: 1500px;        /* 🔲 largura */
+  height: 90px;       /* 🔲 altura (igual) */
+  object-fit: cover;  /* não distorce */
+  border-radius: 20px; /* quadrado com cantos arredondados */
+}
+
+@media (max-width: 768px) {
+    .conteudo {
+        background-size: 100% auto !important;  /* zoom leve no celular */
+        background-position: center top;
+    }
+}
+
+* {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+a, .area {
+    -webkit-tap-highlight-color: transparent !important;
+    outline: none !important;
+}
+</style>
+</head>
+
+<body>
+
+<!-- CONTEÚDO COM FUNDO QUE ROLA -->
+<div class="conteudo">
+  <!-- se quiser pode colocar mais conteúdo aqui -->
+  
+
+<div class="planos">
+  <a href="luninhaglobal.netlify.app" class="area lite"></a>
+  <a href="https://luninhaglobal.netlify.app/" class="area basic"></a>
+  <a href="#" class="area plus"></a>
+</div>
+<!-- BOTÃO FIXO -->
+<a href="https://luninhaglobal.netlify.app/" class="botao-img">
+  <img src="botao.png" alt="Iniciar com R$ 50,99">
+</a>
+
+</body>
+</html>
